@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Рынок Лира Пятигорск - Мобильная аренда контейнеров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="supabase-url" content="https://sufzpcyviyastaimwxsz.supabase.co">
+  <meta name="supabase-publishable-key" content="sb_publishable_jvcRCTJxxoQf9R3iWAem_w_thRcs4zK">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-vignette"></div>
+  <div class="blob-third"></div>
+  <div class="app">
+    <header class="header glass">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon-wrap" aria-hidden="true">
+            <svg class="logo-icon" viewBox="0 0 100 100" fill="none" role="img">
+              <circle cx="20" cy="21" r="10" fill="#EF4444"/>
+              <circle cx="50" cy="18" r="10" fill="#16A34A"/>
+              <circle cx="80" cy="21" r="10" fill="#3B82F6"/>
+              <path d="M6 38C6 33 10 29 15 29H26V70C26 76 21 81 15 81H6V38Z" fill="#EF4444"/>
+              <path d="M24 45C24 37 30 31 38 31H62V81H38C30 81 24 75 24 67V45Z" fill="#84CC16"/>
+              <path d="M74 29H85C90 29 94 33 94 38V81H85C79 81 74 76 74 70V29Z" fill="#60A5FA"/>
+            </svg>
+            <span class="logo-icon-glow"></span>
+          </span>
+          <div class="logo-text">
+            <div class="logo-main">ЛИРА</div>
+            <div class="logo-sub">УНИВЕРСАЛЬНЫЙ РЫНОК</div>
+          </div>
+        </div>
+        <div class="icon-group">
+          <button class="icon-btn glass" id="searchOpen" aria-label="Поиск">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M11 4a7 7 0 1 0 4.36 12.48l3.58 3.58 1.42-1.42-3.58-3.58A7 7 0 0 0 11 4Z" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button class="icon-btn glass" id="applicationsOpen" aria-label="Мои заявки">
+            З
+            <span class="fav-badge" id="applicationsCount">0</span>
+          </button>
+          <button class="icon-btn glass" id="favOpen" aria-label="Избранное">
+            ♡
+            <span class="fav-badge" id="favCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-inner">
+          <h1 class="hero-title">Найдите свое место на рынке Лира</h1>
+          <p class="hero-sub">Аренда торговых контейнеров в Пятигорске. Выберите удобное расположение на интерактивной карте рынка.</p>
+          <div class="counters">
+            <div class="counter glass"><div class="counter-value" id="heroTotal">0</div><div class="counter-label">Контейнеров</div></div>
+            <div class="counter glass"><div class="counter-value" id="heroFree">0</div><div class="counter-label">Свободно</div></div>
+            <div class="counter glass"><div class="counter-value" id="heroRows">0</div><div class="counter-label">Рядов</div></div>
+          </div>
+          <button class="cta glass-blue" id="goMap">Выбрать контейнер</button>
+        </div>
+      </section>
+
+      <section class="status-bar glass" id="statusBar"></section>
+      <section class="application-status glass" id="applicationStatus"></section>
+
+      <section class="steps-wrap glass">
+        <div class="steps-line"></div>
+        <div class="steps">
+          <button class="step active" id="stepBtn1"><span class="step-circle">1</span><span>Ряд</span></button>
+          <button class="step" id="stepBtn2"><span class="step-circle">2</span><span>Секция</span></button>
+          <button class="step" id="stepBtn3"><span class="step-circle">3</span><span>Место</span></button>
+        </div>
+      </section>
+
+      <main>
+        <section class="panel glass" id="marketPanel">
+          <div class="view" id="view1">
+            <h2 style="margin:0 0 10px;">Выбор ряда</h2>
+            <div class="row-tools glass">
+              <input id="rowSearchInput" class="row-search-input" type="text" placeholder="Найти ряд: 9">
+              <div class="row-tools-hint">Нажмите на ряд прямо на карте. Обувные ряды вынесены выше, как на схеме.</div>
+            </div>
+            <div class="market-mini-map glass" id="marketMiniMap"></div>
+          </div>
+
+          <div class="view hidden" id="view2">
+            <div class="section-head">
+              <button class="back-btn glass" id="backToRows">←</button>
+              <div>
+                <h2 class="section-title" id="sectionTitle">Ряд 9</h2>
+                <p class="section-sub" id="sectionSub">Карта > Ряд 9</p>
+              </div>
+            </div>
+            <div class="sections-list" id="sectionsList"></div>
+          </div>
+
+          <div class="view hidden" id="view3">
+            <div class="section-head">
+              <button class="back-btn glass" id="backToSections">←</button>
+              <div>
+                <h2 class="section-title" id="containerTitle">Ряд 9 · А</h2>
+                <p class="section-sub" id="containerSub">0 свободно из 46</p>
+              </div>
+            </div>
+            <div class="view-switch">
+              <button class="view-btn glass-blue active" data-view="visual">Вид</button>
+              <button class="view-btn glass" data-view="grid">Сетка</button>
+              <button class="view-btn glass" data-view="list">Список</button>
+            </div>
+            <div class="filters">
+              <button class="filter-btn glass active" data-filter="all">Все</button>
+              <button class="filter-btn glass" data-filter="free">Свободные</button>
+              <button class="filter-btn glass" data-filter="busy">Занятые</button>
+            </div>
+            <div id="containerViewRoot"></div>
+            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Свободен - можно арендовать<br>Занят - место занято<br>Забронирован - ожидает оплаты</div>
+            <div class="history-wrap">
+              <p class="history-title">Недавно смотрели</p>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="about">
+        <article class="about-card glass"><strong>Адрес</strong>г. Пятигорск, рынок Лира</article>
+        <article class="about-card glass"><strong>Режим работы</strong>Ежедневно 6:00-18:00</article>
+        <article class="about-card glass"><strong>Телефон</strong><a href="tel:+70000000000" style="color:#93C5FD;text-decoration:none;">Позвонить</a></article>
+      </section>
+
+      <footer class="footer glass">
+        <div style="font-weight:800;background:linear-gradient(90deg,#fff,#93C5FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ЛИРА</div>
+        <div style="margin-top:4px;">© 2025 Рынок Лира, Пятигорск</div>
+      </footer>
+    </div>
+  </div>
+
+  <section class="overlay" id="searchOverlay">
+    <button class="search-close glass" id="searchClose">×</button>
+    <div>
+      <input class="search-input-big" id="searchInput" type="text" placeholder="9А-15" autocomplete="off">
+      <div class="search-hints">Введите ряд: 9<br>Ряд и секцию: 9А<br>Полный номер: 9А-15</div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </section>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+  <aside class="bottom-sheet" id="applySheet">
+    <div class="sheet-handle" id="sheetHandle"></div>
+    <div class="sheet-body" id="applyBody"></div>
+  </aside>
+
+  <aside class="bottom-sheet fav-sheet" id="favSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body" id="favBody"></div>
+  </aside>
+
+  <aside class="bottom-sheet fav-sheet" id="applicationsSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body" id="applicationsBody"></div>
+  </aside>
+
+  <aside class="bottom-sheet" id="notifySheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body" id="notifyBody"></div>
+  </aside>
+
+  <aside class="bottom-sheet" id="managerSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body" id="managerBody"></div>
+  </aside>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="swipe-indicator glass" id="swipeIndicator">←</div>
+
+  <button class="floating-call glass-blue" id="floatingCall" aria-label="Позвонить">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.5 3.5c.4 0 .8.26.93.66l1.1 3.2a1 1 0 0 1-.26 1.05l-1.24 1.06a14.7 14.7 0 0 0 5.5 5.5l1.05-1.24a1 1 0 0 1 1.05-.26l3.2 1.1c.4.13.66.52.66.93V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4.5a1 1 0 0 1 1-1h3.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+
+  <button class="manager-btn glass-blue" id="managerBtn" aria-label="Онлайн менеджер">
+    МЛ
+    <span class="manager-online"></span>
+  </button>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
